@@ -151,19 +151,19 @@ document.querySelectorAll('[data-stat]').forEach(function(x){x.addEventListener(
 document.querySelectorAll('[data-count]').forEach(function(el2){var target=+el2.getAttribute('data-count'),start=null,dur=1100;function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/dur,1);var e=1-Math.pow(1-p,3);el2.textContent=Math.round(target*e).toLocaleString();if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);});
 </script>
 
-<script>/*azaiSeeMyCall2*/(function(){
+<script>/*azaiSeeMyCall3*/(function(){
 var API="https://itsaidendavid.app.n8n.cloud/webhook/azai-demo-lookup?latest=1&asst=roof";
 var card=document.createElement("div");
 card.style.cssText="max-width:1000px;margin:14px auto 0;padding:0 22px";
 card.innerHTML='<div style="background:linear-gradient(90deg,rgba(16,185,129,.10),rgba(77,166,255,.08));border:1px solid rgba(16,185,129,.28);border-radius:16px;padding:16px 20px"><div style="font-size:14.5px;font-weight:800;color:#fff">\ud83d\udcde Call the demo line \u2014 your own call appears here automatically.</div><div style="font-size:12.5px;color:#8892aa;margin-top:3px">Hang up and watch this space \u2014 your conversation shows up within a minute. Private by design: deleted automatically after 15 minutes.</div><div id="azmcOut" style="margin-top:12px"><div style="color:#555f78;font-size:13px">\u23f3 Waiting for your call\u2026</div></div></div>';
 function mount(){var bar=document.querySelector(".demobar");
 if(bar&&bar.parentElement){bar.parentElement.insertBefore(card,bar.nextSibling);}else{document.body.insertBefore(card,document.body.firstChild);}
-poll();var n=0;var iv=setInterval(function(){n++;if(n>100){clearInterval(iv);return;}poll();},12000);}
+var n=0;var iv=setInterval(function(){if(document.hidden)return;if(window.__azGot){clearInterval(iv);return;}if(n++>=60){clearInterval(iv);return;}poll();},15000);poll();}
 var lastAt="";
 async function poll(){var out=document.getElementById("azmcOut");
 try{var r=await fetch(API+"&cb="+Date.now());var d=await r.json();
 if(!d.ok){if(!lastAt){out.innerHTML='<div style="color:#555f78;font-size:13px">\u23f3 Waiting for your call\u2026 dial the number above and hang up when done.</div>';}return;}
-if(d.at===lastAt)return;lastAt=d.at;
+if(d.at===lastAt)return;lastAt=d.at;window.__azGot=true;
 var lines=String(d.transcript||"").split(/\n+/).filter(Boolean);
 var convo=lines.map(function(ln){var ai=/^(AI|Assistant|Riley)\s*:/i.test(ln);var txt=ln.replace(/^[^:]{1,12}:\s*/,"");
 return '<div style="max-width:86%;padding:9px 13px;border-radius:13px;font-size:13px;line-height:1.5;margin-bottom:7px;color:#e8eaf0;'+(ai?"background:rgba(77,166,255,.1);border:1px solid rgba(77,166,255,.18);margin-right:auto;border-bottom-left-radius:4px":"background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);margin-left:auto;border-bottom-right-radius:4px")+'"><div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:'+(ai?"#4da6ff":"#555f78")+';margin-bottom:2px">'+(ai?"Riley (AI)":"You")+'</div>'+txt+'</div>';}).join("");
