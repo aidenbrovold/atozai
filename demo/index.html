@@ -128,7 +128,7 @@ function qp(k){var m=new RegExp("[?&]"+k+"=([^&]*)").exec(location.search);retur
 var slug=qp("c"),token=qp("t");
 var range=localStorage.getItem("azai_portal_range")||"30d";
 function n(x){return (x==null?0:x).toLocaleString();}
-function rangeLabel(){return ({today:"today","7d":"the last 7 days","30d":"the last 30 days",all:"all time · rolling 12-month history"})[range]||"";}
+function rangeLabel(){return ({today:"Today","7d":"7 Days","30d":"30 Days",all:"All Time · Rolling 12-Month History"})[range]||"";}
 function highlightRange(){var b=document.querySelectorAll("#rangebar .rbtn");for(var i=0;i<b.length;i++){b[i].className="rbtn"+(b[i].getAttribute("data-r")===range?" active":"");}}
 function setRange(rg){range=rg;localStorage.setItem("azai_portal_range",rg);highlightRange();load();}
 var DEMO={ok:true,business:"Summit Roofing Co.",status:"live",owner:"Mike",calls:143,afterHours:38,successful:129,minutes:412,bookings:27,upcoming:9,leads:19,recentCalls:[{caller_name:"Dana W.",category:"New Booking",started_at:"2026-07-24T09:12:00"},{caller_name:"Miguel R.",category:"Quote Request",started_at:"2026-07-24T08:40:00"},{caller_name:"After-hours caller",category:"Message Taken",started_at:"2026-07-23T21:05:00"},{caller_name:"Priya S.",category:"Reschedule",started_at:"2026-07-23T16:22:00"}]};
@@ -145,22 +145,22 @@ function render(d,demo){
   var h='';
   if(demo)h+='<div class="demobar">Demo preview · Sample numbers — Your personalized AI dashboard, at your fingertips 24/7<br><span style="display:inline-block;margin-top:4px">Want to hear the AI answer live? <a href="tel:+14244756287" style="color:inherit;text-decoration:underline">Call (424) 475-6287</a></span></div>';
   h+='<div class="hdr"><div class="avatar">'+esc(initial)+'</div><div><h1>'+esc(d.business||"Your Business")+'</h1><div class="sub">'+(d.owner?esc(d.owner)+" · ":"")+'Powered by A to Z AI</div></div><span class="spacer"></span>'
-   +(live?'<span class="pill live"><span class="b"></span> AI is answering — live</span>':'<span class="pill review">Setup in Progress</span>')
+   +(live?'<span class="pill live"><span class="b"></span> AI Is Answering — Live</span>':'<span class="pill review">Setup in Progress</span>')
    +'<span class="pill month">'+rangeLabel()+'</span></div>';
   if(totalActivity===0){
     h+='<div class="note">🤖 Your AI receptionist is '+(live?"live and ready":"being set up")+'. As calls come in during this period, every call, appointment, and lead will appear here automatically — try switching to <b>All Time</b> above.</div>';
   }
   h+='<div class="stats">'
-   +'<div class="stat"><div class="lbl">📞 Calls handled</div><div class="num" data-count="'+(d.calls||0)+'">0</div><div class="foot good">'+n(d.successful)+' Resolved</div></div>'
+   +'<div class="stat"><div class="lbl">📞 Calls Handled</div><div class="num" data-count="'+(d.calls||0)+'">0</div><div class="foot good">'+n(d.successful)+' Resolved</div></div>'
    +'<div class="stat"><div class="lbl">🌙 After hours</div><div class="num" data-count="'+(d.afterHours||0)+'">0</div><div class="foot">Nights and weekends caught</div></div>'
    +'<div class="stat"><div class="lbl">📅 Appointments</div><div class="num" data-count="'+(d.bookings||0)+'">0</div><div class="foot">Booked into your calendar</div></div>'
    +'<div class="stat"><div class="lbl">✨ Leads captured</div><div class="num" data-count="'+(d.leads||0)+'">0</div><div class="foot">New opportunities</div></div>'
    +'</div>';
   h+='<div class="roi"><div class="ic">📈</div><div class="txt">Your AI handled <b>'+n(d.calls)+' calls</b>'+(hours>0?', saved you about <b>'+hours+' hours</b> on the phone':'')+(d.afterHours>0?', and caught <b>'+n(d.afterHours)+'</b> after-hours calls you’d have missed':'')+'.</div><div class="big"><div class="n">$'+n(estVal)+'</div><div class="c">Est. Booked Value</div></div></div>';
-  h+='<div class="cols"><div class="panel"><h3>📞 Recent calls <span class="cnt">Latest</span></h3><div class="feed" id="callfeed"></div></div>'
-   +'<div class="panel"><h3>📊 At a glance</h3>'
+  h+='<div class="cols"><div class="panel"><h3>📞 Recent Calls <span class="cnt">Latest</span></h3><div class="feed" id="callfeed"></div></div>'
+   +'<div class="panel"><h3>📊 At a Glance</h3>'
    +'<div class="mrow"><span class="k">Upcoming appointments</span><span class="v" style="color:var(--green)">'+n(d.upcoming)+'</span></div>'
-   +'<div class="mrow"><span class="k">Calls resolved</span><span class="v">'+n(d.successful)+'</span></div>'
+   +'<div class="mrow"><span class="k">Calls Resolved</span><span class="v">'+n(d.successful)+'</span></div>'
    +'<div class="mrow"><span class="k">Minutes on the Phone for You</span><span class="v">'+n(d.minutes)+'</span></div>'
    +'<div class="mrow"><span class="k">Leads captured</span><span class="v">'+n(d.leads)+'</span></div>'
    +'</div></div>';
